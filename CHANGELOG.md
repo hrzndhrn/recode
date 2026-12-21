@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.1 - 2026/12/21
+
++ Don't apply exit on successfull runs
+
 ## 0.9.0 - 2026/10/26
 
 + Change sorting in the `AliasOrder` task

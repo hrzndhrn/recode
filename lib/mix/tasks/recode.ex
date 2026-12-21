@@ -113,7 +113,7 @@ defmodule Mix.Tasks.Recode do
 
     case Runner.run(opts) do
       {:ok, 0} ->
-        exit(:normal)
+        :ok
 
       {:ok, exit_code} ->
         exit({:shutdown, exit_code})

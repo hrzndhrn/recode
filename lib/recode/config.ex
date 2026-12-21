@@ -7,7 +7,7 @@ defmodule Recode.Config do
 
   @config_filename ".recode.exs"
 
-  @config_version "0.9.0"
+  @config_version "0.9.1"
 
   # The minimum version of the config to run recode. This version marks the last
   # breaking change for handle the config.
