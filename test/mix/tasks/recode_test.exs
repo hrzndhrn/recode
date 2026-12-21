@@ -1,7 +1,6 @@
 defmodule Mix.Tasks.RecodeTest do
   use RecodeCase
 
-  import ExUnit.CaptureIO
   import Mox
 
   alias Mix.Tasks
@@ -17,9 +16,7 @@ defmodule Mix.Tasks.RecodeTest do
       {:ok, 0}
     end)
 
-    capture_io(fn ->
-      assert catch_exit(Tasks.Recode.run(["--config", "test/fixtures/config.exs"])) == :normal
-    end)
+    assert Tasks.Recode.run(["--config", "test/fixtures/config.exs"]) == :ok
   end
 
   test "mix recode --config test/fixtures/config.exs --dry" do
@@ -29,10 +26,7 @@ defmodule Mix.Tasks.RecodeTest do
       {:ok, 0}
     end)
 
-    capture_io(fn ->
-      assert catch_exit(Tasks.Recode.run(["--config", "test/fixtures/config.exs", "--dry"])) ==
-               :normal
-    end)
+    assert Tasks.Recode.run(["--config", "test/fixtures/config.exs", "--dry"]) == :ok
   end
 
   test "mix recode --config test/fixtures/config.exs -" do
@@ -42,10 +36,7 @@ defmodule Mix.Tasks.RecodeTest do
       {:ok, 0}
     end)
 
-    capture_io(fn ->
-      assert catch_exit(Tasks.Recode.run(["--config", "test/fixtures/config.exs", "-"])) ==
-               :normal
-    end)
+    assert Tasks.Recode.run(["--config", "test/fixtures/config.exs", "-"]) == :ok
   end
 
   test "mix recode file_1.ex file_2.ex" do
@@ -55,17 +46,8 @@ defmodule Mix.Tasks.RecodeTest do
       {:ok, 0}
     end)
 
-    capture_io(fn ->
-      assert catch_exit(
-               Tasks.Recode.run([
-                 "--config",
-                 "test/fixtures/config.exs",
-                 "file_1.ex",
-                 "file_2.ex"
-               ])
-             ) ==
-               :normal
-    end)
+    assert Tasks.Recode.run(["--config", "test/fixtures/config.exs", "file_1.ex", "file_2.ex"]) ==
+             :ok
   end
 
   test "mix recode raises exception for unknown config file" do
@@ -115,7 +97,7 @@ defmodule Mix.Tasks.RecodeTest do
 
     in_tmp context do
       File.write!(".recode.exs", Recode.Config.to_string())
-      assert catch_exit(Tasks.Recode.run([])) == :normal
+      assert Tasks.Recode.run([]) == :ok
     end
   end
 
@@ -135,7 +117,7 @@ defmodule Mix.Tasks.RecodeTest do
         Keyword.merge(Recode.Config.default(), verbose: true, manifest: false)
 
       File.write!(".recode.exs", Recode.Config.to_string(config))
-      assert catch_exit(Tasks.Recode.run([])) == :normal
+      assert Tasks.Recode.run([]) == :ok
     end
   end
 
@@ -152,7 +134,7 @@ defmodule Mix.Tasks.RecodeTest do
       config = Keyword.merge(Recode.Config.default(), manifest: false)
 
       File.write!(".recode.exs", Recode.Config.to_string(config))
-      assert catch_exit(Tasks.Recode.run(["--manifest"])) == :normal
+      assert Tasks.Recode.run(["--manifest"]) == :ok
     end
   end
 end
